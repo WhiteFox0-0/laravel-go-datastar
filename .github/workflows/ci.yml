@@ -45,3 +45,14 @@ jobs:
         run: git diff --exit-code -- public/app.css
       - name: Check vendored Datastar bundle
         run: sh scripts/update-datastar.sh "$(cat public/vendor/datastar.version)" && git diff --exit-code -- public/vendor
+
+  windows-tailwind:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build Tailwind CSS
+        shell: pwsh
+        run: ./scripts/tailwind.ps1
+      - name: Check generated CSS
+        shell: pwsh
+        run: git diff --exit-code -- public/app.css

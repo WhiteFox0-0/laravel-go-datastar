@@ -26,7 +26,8 @@ This is a Laravel for Go application with server-rendered HTML views and Datasta
 - Format Go: `gofmt -w .`
 - Run the app: `go run .`
 - Run the queue worker: `go run . queue:work`
-- Build CSS: `sh scripts/tailwind.sh` (or add `--watch` while developing)
+- Build CSS on macOS/Linux: `sh scripts/tailwind.sh` (or add `--watch` while developing)
+- Build CSS on Windows x64: `powershell -ExecutionPolicy Bypass -File scripts/tailwind.ps1`
 
 ## Conventions
 

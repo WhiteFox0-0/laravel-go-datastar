@@ -25,9 +25,11 @@ update it manually, run `sh scripts/update-datastar.sh vX.Y.Z`. Tailwind CSS is
 compiled with its standalone CLI, so no Node.js or Vite is required.
 
 Run `laravel dev` to start the app and rebuild Tailwind CSS when its sources
-change. You can also start the Go server alone with `go run .`, or run the CSS
-watcher separately with `sh scripts/tailwind.sh --watch`. The first Tailwind
-run downloads the pinned CLI into `storage/framework/tailwindcss`; edit
+change. You can also start the Go server alone with `go run .`. Build Tailwind
+with `sh scripts/tailwind.sh` on macOS/Linux or
+`powershell -ExecutionPolicy Bypass -File scripts/tailwind.ps1` on Windows x64.
+Windows ARM is not supported by the current standalone Tailwind release. The
+first run downloads the pinned CLI into `storage/framework/tailwindcss`; edit
 `resources/css/app.css` and `resources/views/` for styles and markup. Run tests
 with `go test ./...`.
 
