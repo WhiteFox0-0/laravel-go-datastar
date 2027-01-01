@@ -1,0 +1,18 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<main class="grid min-h-screen place-items-center bg-[#f4f3ed] p-8 font-sans text-[#20231f] antialiased" data-signals="{count: 0}">
+    <section class="w-full max-w-xl rounded-2xl border border-[#deded5] bg-[#fffefa] p-8 shadow-[0_1.5rem_5rem_#25291c12] sm:p-16">
+        <p class="mb-4 text-xs font-bold tracking-[0.12em] text-[#63754d] uppercase">A Go-first starter</p>
+        <h1 class="m-0 text-4xl font-semibold leading-tight tracking-[-0.06em] sm:text-6xl">Laravel Go <span class="text-[#8ca266]">+</span> Datastar</h1>
+        <p class="mt-5 mb-8 max-w-md leading-relaxed text-[#64685f]">Server-rendered HTML with reactive updates from Go. No frontend build step required.</p>
+
+        <div class="flex items-center gap-4">
+            <output id="count" class="min-w-14 text-3xl font-semibold tabular-nums" aria-live="polite">0</output>
+            <button class="min-h-11 rounded-lg bg-[#303c27] px-4 py-3 font-semibold text-white transition-colors hover:bg-[#46583a] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#9bb578]" type="button" data-on:click="@get('/counter')">Increment counter</button>
+        </div>
+
+        <p class="mt-10 text-xs text-[#81847b]">Laravel Go v{{.LaravelVersion}}</p>
+    </section>
+</main>
+{{end}}
