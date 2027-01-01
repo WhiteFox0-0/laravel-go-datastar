@@ -22,9 +22,10 @@ for server-sent updates. The welcome page includes a working counter example.
 Datastar is loaded from its version-pinned CDN bundle. Tailwind CSS is compiled
 with its standalone CLI, so no Node.js or Vite is required.
 
-Run the app with `go run .`. Build Tailwind CSS with `sh scripts/tailwind.sh`,
-or watch for changes with `sh scripts/tailwind.sh --watch`. The first run
-downloads the pinned CLI into `storage/framework/tailwindcss`; edit
+Run `laravel dev` to start the app and rebuild Tailwind CSS when its sources
+change. You can also start the Go server alone with `go run .`, or run the CSS
+watcher separately with `sh scripts/tailwind.sh --watch`. The first Tailwind
+run downloads the pinned CLI into `storage/framework/tailwindcss`; edit
 `resources/css/app.css` and `resources/views/` for styles and markup. Run tests
 with `go test ./...`.
 
