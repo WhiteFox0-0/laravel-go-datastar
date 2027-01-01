@@ -19,8 +19,10 @@ Laravel for Go is a full-stack web framework built for ambitious applications. W
 
 This starter renders HTML with Laravel for Go views and uses the Datastar Go SDK
 for server-sent updates. The welcome page includes a working counter example.
-Datastar is loaded from its version-pinned CDN bundle. Tailwind CSS is compiled
-with its standalone CLI, so no Node.js or Vite is required.
+The Datastar browser bundle is served locally; a weekly GitHub Action checks
+upstream and opens a pull request when a new stable version is available. To
+update it manually, run `sh scripts/update-datastar.sh vX.Y.Z`. Tailwind CSS is
+compiled with its standalone CLI, so no Node.js or Vite is required.
 
 Run `laravel dev` to start the app and rebuild Tailwind CSS when its sources
 change. You can also start the Go server alone with `go run .`, or run the CSS

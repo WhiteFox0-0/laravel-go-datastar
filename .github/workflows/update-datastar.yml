@@ -1,0 +1,54 @@
+name: Update Datastar
+
+on:
+  schedule:
+    - cron: "21 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find latest stable release
+        id: release
+        run: |
+          version="$(curl -fsSL https://api.github.com/repos/starfederation/datastar/releases/latest | jq -r .tag_name)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Download Datastar bundle
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: sh scripts/update-datastar.sh "$VERSION"
+      - name: Open update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          if git diff --quiet -- public/vendor; then
+            echo "Datastar $VERSION is already current."
+            exit 0
+          fi
+
+          branch=automation/update-datastar
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add public/vendor
+          git commit -m "chore: update Datastar to $VERSION"
+          git push --force origin "$branch"
+
+          title="chore: update Datastar to $VERSION"
+          body="Automated update of the locally served Datastar bundle and its license from the latest stable upstream release."
+          pull_request="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$pull_request" ]; then
+            gh pr edit "$pull_request" --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "$title" --body "$body"
+          fi
+
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"

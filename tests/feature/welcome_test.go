@@ -18,7 +18,7 @@ func TestTheWelcomePageRenders(t *testing.T) {
 		AssertSee("Laravel Go").
 		AssertSee("data-signals").
 		AssertSee("data-on:click").
-		AssertSee("datastar.js")
+		AssertSee(`src="/vendor/datastar.js"`)
 }
 
 func TestTheCounterEndpointPatchesDatastarElements(t *testing.T) {
